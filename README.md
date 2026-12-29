@@ -55,6 +55,14 @@ Most AI stops at the demo. **These systems keep working after it.**
   </tr>
 </table>
 
+## ✨ Digital Matter
+
+<picture><img src="assets/motion/digital-matter.webp" width="100%" alt="The words fly to Everest, made of glowing particles, melt into the Earth. The view dives down until the particles form the real mountains around Everest, then dissolve back into the words."></picture>
+
+**Type a sentence, and 262,144 particles build it.** The engine works out what the words mean, finds the shape in a library of 26,170 3D objects or a real place on Earth, and moves every particle on the graphics card. Written in Rust and WGSL, no video model involved.
+
+<i>Terrain: Mapzen elevation tiles with USGS and NOAA data. Globe: NASA Blue Marble. Coastlines: Natural Earth.</i>
+
 ## 🚀 Products
 
 <table>
@@ -107,7 +115,7 @@ Built after hours, with the code public. Each one has its own landmark on the is
 
 <!-- HERO:START -->
 <div align="center">
-<picture><img src="docs/island.svg" width="840" alt="A small floating island that lives through a whole day, from golden hour to night to morning. Each landmark is a side project: a radar station for travel-radar, a lighthouse for pocket4-luts, an open-air cinema for claude-film-skills, two people talking on a bench for duet, a giant phone for nokify and a newsstand with a radio mast for folio. The GRAPHIQ Studio building stands in the middle."></picture>
+<picture><img src="docs/island.svg" width="840" alt="A small floating island that lives through a whole day, from golden hour to night to morning. Each landmark is a side project: a radar station for travel-radar, a lighthouse for pocket4-luts, an open-air cinema for claude-film-skills, two people talking on a bench for duet, a tall screen filming a website for video-pipeline and a newsstand with a radio mast for folio. The GRAPHIQ Studio building stands in the middle."></picture>
 <p><i>One SVG, drawn and animated in code. A day on the island lasts 36 seconds.</i></p>
 </div>
 <!-- HERO:END -->
@@ -124,7 +132,7 @@ Built after hours, with the code public. Each one has its own landmark on the is
 </p>
 <p>
 <a href="https://github.com/andrejlisal/travel-radar"><img src="docs/work/travel-radar.svg" width="400" alt="travel-radar: A standing radar for award travel. Flights, hotel awards and packages, watched around the clock."></a>
-<a href="https://github.com/andrejlisal/nokify"><img src="docs/work/nokify.svg" width="400" alt="nokify: Any song to a Nokia ringtone, transcribed in the browser with YIN pitch detection."></a>
+<a href="https://github.com/andrejlisal/video-pipeline"><img src="docs/work/video-pipeline.svg" width="400" alt="video-pipeline: A website and a JSON file in, a finished promo video out. Filmed frame by frame, so every run gives the same film."></a>
 </p>
 </div>
 <!-- WORK:END -->

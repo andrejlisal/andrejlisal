@@ -27,7 +27,7 @@ const SITES = {
   lighthouse: [5.2, -2.9],
   film: [4.2, 0.4],
   duet: [3.3, 3.4],
-  nokia: [0.6, 4.9],
+  screen: [0.6, 4.9],
   paper: [-3.6, 2.5],
   pond: [-2.0, 4.4],
   plaza: [0.8, 0.6],
@@ -681,39 +681,41 @@ function duet(D, rnd) {
   return o;
 }
 
-// nokify: a giant phone on a plinth, its screen playing a ringtone.
-function nokia(D, rnd) {
-  const [nx, ny] = SITES.nokia;
+// video-pipeline: a tall screen on a plinth, filming a website as it scrolls.
+function screen(D, rnd) {
+  const [nx, ny] = SITES.screen;
   const o = thing(nx + ny);
   add(o, box(nx - 0.55, ny - 0.36, 0, 1.1, 0.72, 0.2, { top: '#e4d8c6', side: '#cfc1ab' }));
-  add(o, box(nx - 0.45, ny - 0.18, 0.2, 0.9, 0.36, 2.1, { top: '#3a4842', side: '#2f3a35' }));
+  add(o, box(nx - 0.45, ny - 0.18, 0.2, 0.9, 0.36, 2.1, { top: '#454a63', side: '#34384d' }));
   const fy = ny + 0.181;
   const fit = (c) => onWall('y', nx - 0.45, fy, 2.3, `<g transform="scale(1.125 1.1667)">${c}</g>`);
-  let keys = '';
-  for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) keys += `<rect x="${f3(0.16 + c * 0.17)}" y="${f3(1.05 + r * 0.15)}" width=".13" height=".09" rx=".03" fill="#6d7a73"/>`;
-  o.svg += fit(`<rect x=".08" y=".2" width=".64" height=".6" rx=".05" fill="#1b221e"/><rect x=".3" y=".08" width=".2" height=".04" rx=".02" fill="#1b221e"/><rect x=".24" y=".88" width=".32" height=".1" rx=".05" fill="#56635c"/>${keys}`);
-  const seq = [3, 5, 4, 6, 2, 5, 7, 4, 3, 6, 5, 2];
-  let notes = '';
-  seq.forEach((n, i) => {
-    notes += `<rect x="${f3(0.16 + i * 0.1)}" y="${f3(0.68 - n * 0.055)}" width=".065" height=".03" fill="#24331a"/>`;
-  });
-  const lcd = (id) => `<clipPath id="${id}"><rect x=".12" y=".24" width=".56" height=".52"/></clipPath><rect x=".12" y=".24" width=".56" height=".52" fill="#b6e36a"/>
-<g clip-path="url(#${id})"><g><animateTransform attributeName="transform" type="translate" values="0 0;-1.2 0" dur="5s" repeatCount="indefinite"/>${notes}<g transform="translate(1.2 0)">${notes}</g></g></g><rect x=".39" y=".26" width=".012" height=".48" fill="#24331a" opacity=".5"/>`;
-  o.svg += fit(lcd('lcd-a'));
-  o.lights += `<g opacity="0">${tl('opacity', NIGHT)}${fit(lcd('lcd-b'))}</g>`;
-  wallQuad('y', nx - 0.45, fy, 2.3, 0, 0.9, 0, 1.05).forEach((p) => grow(o.lbox, ...P(...p), 4));
-  // notes drifting up off the screen
+  const bar = (x, y, w, h, c) => `<rect x="${f3(x)}" y="${f3(y)}" width="${f3(w)}" height="${f3(h)}" rx="${f3(Math.min(h / 2, 0.02))}" fill="${c}"/>`;
+  // one page of the site, 1.8 tall; two copies make the scroll endless
+  const page = (y) =>
+    bar(0.13, y + 0.06, 0.09, 0.035, '#1f3fdc') + bar(0.44, y + 0.065, 0.09, 0.022, '#9aa0b8') + bar(0.57, y + 0.065, 0.09, 0.022, '#9aa0b8') +
+    bar(0.13, y + 0.18, 0.5, 0.075, '#1b2036') + bar(0.13, y + 0.28, 0.36, 0.075, '#1b2036') + bar(0.13, y + 0.4, 0.44, 0.024, '#9aa0b8') + bar(0.13, y + 0.47, 0.19, 0.075, '#1f3fdc') +
+    `<rect x=".13" y="${f3(y + 0.63)}" width=".54" height=".42" fill="#8fb0ff"/><circle cx=".55" cy="${f3(y + 0.74)}" r=".055" fill="#ffe08a"/><path d="M.13 ${f3(y + 1.05)}V${f3(y + 0.93)}L.29 ${f3(y + 0.79)}L.41 ${f3(y + 0.9)}L.5 ${f3(y + 0.83)}L.67 ${f3(y + 0.97)}V${f3(y + 1.05)}Z" fill="#3b56c9"/>` +
+    [['#ffb35c', 0.13], ['#4fd6c8', 0.32], ['#b79bff', 0.51]].map(([c, x]) => bar(x, y + 1.14, 0.16, 0.2, c) + bar(x, y + 1.38, 0.12, 0.024, '#9aa0b8')).join('') +
+    bar(0.13, y + 1.52, 0.54, 0.16, '#1b2036');
+  const shot = (id) => `<clipPath id="${id}"><rect x=".08" y=".12" width=".64" height="1.42" rx=".03"/></clipPath><rect x=".08" y=".12" width=".64" height="1.42" rx=".03" fill="#fbf8f2"/>
+<g clip-path="url(#${id})"><g><animateTransform attributeName="transform" type="translate" values="0 .12;0 -1.68" dur="9s" repeatCount="indefinite"/>${page(0)}${page(1.8)}</g></g>`;
+  // the recorder: a red dot and a progress bar
+  const bars = `<circle cx=".12" cy="1.66" r=".032" fill="#ff5a4d">${loop('opacity', '1;.25;1', 1.5, 0)}</circle><rect x=".2" y="1.645" width=".52" height=".03" rx=".015" fill="#5d6380"/><rect x=".2" y="1.645" width=".02" height=".03" rx=".015" fill="#8fb0ff">${loop('width', '.02;.52', 9, 0)}</rect>`;
+  o.svg += fit(shot('scr-a') + bars);
+  o.lights += `<g opacity="0">${tl('opacity', NIGHT)}${fit(shot('scr-b'))}</g>`;
+  wallQuad('y', nx - 0.45, fy, 2.3, 0, 0.9, 0, 1.9).forEach((p) => grow(o.lbox, ...P(...p), 4));
   const [tx, ty] = P(nx, fy, 2.36);
-  const lime = D.radial('lcd-glow', '#c9f27a', [[0, 0.5], [1, 0]]);
-  glow(o, `<ellipse cx="${f1(tx + 6)}" cy="${f1(ty + 28)}" rx="60" ry="46" fill="${lime}" opacity="0">${tl('opacity', NIGHT)}</ellipse>`, tx, ty + 28, 62);
+  const halo = D.radial('screen-glow', '#b9ccff', [[0, 0.5], [1, 0]]);
+  glow(o, `<ellipse cx="${f1(tx + 6)}" cy="${f1(ty + 44)}" rx="66" ry="60" fill="${halo}" opacity="0">${tl('opacity', NIGHT)}</ellipse>`, tx, ty + 44, 68);
+  // finished frames drifting up off the screen
   let drift = '';
   for (let i = 0; i < 3; i++) {
-    const x = tx - 10 + i * 12;
+    const x = tx - 12 + i * 12;
     drift += `<g opacity="0">${loop('opacity', '0;1;0', 4.5, i * 1.5)}<animateTransform attributeName="transform" type="translate" values="0 0;${(i - 1) * 14} -90" dur="4.5s" begin="${i * 1.5}s" repeatCount="indefinite"/>
-<ellipse cx="${f1(x)}" cy="${f1(ty)}" rx="4.6" ry="3.4" fill="#b6e36a" transform="rotate(-20 ${f1(x)} ${f1(ty)})"/><path d="M${f1(x + 4)} ${f1(ty - 1)}V${f1(ty - 18)}l7 4" fill="none" stroke="#b6e36a" stroke-width="2"/></g>`;
+<rect x="${f1(x - 8)}" y="${f1(ty - 12)}" width="17" height="12" rx="2.4" fill="#f7f1e6"/><path d="M${f1(x - 2)} ${f1(ty - 9)}l6 3l-6 3z" fill="#1f3fdc"/></g>`;
   }
   o.svg += drift;
-  o.anchor = [tx, ty - 6];
+  o.anchor = P(nx, ny + 0.36, 0.06); // the label hangs below, so its line starts at the plinth
   return o;
 }
 
@@ -893,7 +895,7 @@ const LABELS = [
   { key: 'lighthouse', name: 'pocket4-luts', tint: '#ffb35c', at: [1420, 255] },
   { key: 'cinema', name: 'claude-film-skills', tint: '#b79bff', at: [1400, 470] },
   { key: 'duet', name: 'duet', tint: '#4fd6c8', at: [1130, 760] },
-  { key: 'nokia', name: 'nokify', tint: '#b6e36a', at: [610, 800] },
+  { key: 'screen', name: 'video-pipeline', tint: '#8fb0ff', at: [610, 800] },
   { key: 'paper', name: 'folio', tint: '#f7d78c', at: [290, 300] },
 ];
 
@@ -930,13 +932,13 @@ export function islandSVG() {
   const fall = waterfall(D, grd.fall, rnd);
 
   // things, back to front
-  const objs = [studio(D, rnd), radar(D, rnd), lighthouse(D, rnd), cinema(D, rnd), duet(D, rnd), nokia(D, rnd), newsstand(D, rnd), blossom(D, rnd)];
-  const named = { hq: objs[0], radar: objs[1], lighthouse: objs[2], cinema: objs[3], duet: objs[4], nokia: objs[5], paper: objs[6] };
+  const objs = [studio(D, rnd), radar(D, rnd), lighthouse(D, rnd), cinema(D, rnd), duet(D, rnd), screen(D, rnd), newsstand(D, rnd), blossom(D, rnd)];
+  const named = { hq: objs[0], radar: objs[1], lighthouse: objs[2], cinema: objs[3], duet: objs[4], screen: objs[5], paper: objs[6] };
   for (const [x, y] of [[-0.35, -0.05], [1.65, -0.45], [1.85, 1.6], [0.35, 2.5], [-1.05, 1.25], [3.35, -1.45], [2.7, 1.75]]) objs.push(lampPost(D, x, y, rnd));
 
   const AVOID = [
     [SITES.hq, 1.9], [SITES.hill, 2.3], [SITES.lighthouse, 1.15], [SITES.film, 1.45], [[4.2, 1.4], 1.1], [SITES.duet, 1.15],
-    [SITES.nokia, 0.95], [SITES.paper, 1.35], [SITES.pond, 1.5], [SITES.plaza, 1.75], [[-2.5, 5.7], 0.9],
+    [SITES.screen, 0.95], [SITES.paper, 1.35], [SITES.pond, 1.5], [SITES.plaza, 1.75], [[-2.5, 5.7], 0.9],
     // keep the view to each landmark clear
     [[1.6, 5.9], 1.3], [[4.3, 4.4], 1.3], [[-2.6, 3.6], 1.0], [[5.4, 1.6], 1.0], [[-0.8, -1.0], 1.0], [[6.0, -1.9], 0.9],
   ];
@@ -958,7 +960,7 @@ export function islandSVG() {
     const [sx, sy] = P(x + 0.25 * r, y - 0.25 * r, 0.03);
     return `<ellipse cx="${f1(sx)}" cy="${f1(sy)}" rx="${f1(SPHERE * r)}" ry="${f1(0.7071 * U * r)}"/>`;
   };
-  let shadows = [[...SITES.hq, 1.6], [...SITES.paper, 1.05], [...SITES.plaza, 1.3], [...SITES.nokia, 0.62], [...SITES.duet, 0.7]].map(([x, y, r]) => blot(x, y, r)).join('');
+  let shadows = [[...SITES.hq, 1.6], [...SITES.paper, 1.05], [...SITES.plaza, 1.3], [...SITES.screen, 0.62], [...SITES.duet, 0.7]].map(([x, y, r]) => blot(x, y, r)).join('');
   trees.forEach(([x, y], i) => {
     const s = 0.85 + rnd() * 0.45;
     shadows += blot(x, y, 0.55 * s);

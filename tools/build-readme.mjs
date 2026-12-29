@@ -63,11 +63,11 @@ const WORK = [
     motif: radarMotif,
   },
   {
-    repo: 'nokify',
-    kicker: 'AUDIO · WEB AUDIO',
-    text: 'Any song to a Nokia ringtone, transcribed in the browser with YIN pitch detection.',
-    tint: '#b6e36a',
-    motif: nokiaMotif,
+    repo: 'video-pipeline',
+    kicker: 'AUTOMATION · PLAYWRIGHT',
+    text: 'A website and a JSON file in, a finished promo video out. Filmed frame by frame, so every run gives the same film.',
+    tint: '#8fb0ff',
+    motif: pipelineMotif,
   },
 ];
 
@@ -171,20 +171,21 @@ function filmMotif(D, rnd) {
 <rect x="470" y="110" width="1260" height="200" fill="#e9dfcf"/>${holes}${frames.join('')}</g></g>`;
 }
 
-function nokiaMotif(D) {
-  const lcd = '#b6e36a';
-  let notes = '';
-  const seq = [3, 5, 4, 6, 2, 5, 7, 4, 3, 6, 5, 2];
-  seq.forEach((n, i) => {
-    notes += `<rect x="${520 + i * 46}" y="${300 - n * 22}" width="30" height="14" rx="2" fill="#24331a"/>`;
-  });
-  let staff = '';
-  for (let i = 0; i < 5; i++) staff += `<rect x="510" y="${144 + i * 36}" width="240" height="2" fill="#24331a" opacity=".22"/>`;
-  return `<rect x="476" y="52" width="308" height="316" rx="34" fill="#1c2520"/>
-<rect x="500" y="80" width="260" height="260" rx="10" fill="${lcd}"/>${staff}
-<clipPath id="lcd"><rect x="510" y="96" width="240" height="228"/></clipPath>
-<g clip-path="url(#lcd)"><g><animateTransform attributeName="transform" type="translate" values="0 0;-276 0" dur="5s" repeatCount="indefinite"/>${notes}<g transform="translate(552 0)">${notes}</g></g>
-<rect x="628" y="96" width="3" height="228" fill="#24331a" opacity=".6"/></g>`;
+// A browser window scrolls by itself while its frames line up on a film strip.
+function pipelineMotif(D) {
+  const page = (y) =>
+    `<g transform="translate(0 ${y})"><rect x="520" y="16" width="26" height="9" rx="4.5" fill="#1f3fdc"/><rect x="660" y="18" width="30" height="6" rx="3" fill="#aab0c6"/><rect x="702" y="18" width="30" height="6" rx="3" fill="#aab0c6"/>
+<rect x="520" y="50" width="160" height="18" rx="4" fill="#1b2036"/><rect x="520" y="76" width="118" height="18" rx="4" fill="#1b2036"/><rect x="520" y="106" width="140" height="7" rx="3.5" fill="#aab0c6"/><rect x="520" y="124" width="60" height="20" rx="6" fill="#1f3fdc"/>
+<rect x="520" y="164" width="228" height="96" rx="8" fill="#8fb0ff"/><circle cx="700" cy="190" r="13" fill="#ffe08a"/><path d="M520 252V232L586 196L640 228L680 206L748 238V252a8 8 0 0 1-8 8H528a8 8 0 0 1-8-8Z" fill="#3b56c9"/>
+<rect x="520" y="278" width="68" height="46" rx="6" fill="#ffb35c"/><rect x="600" y="278" width="68" height="46" rx="6" fill="#4fd6c8"/><rect x="680" y="278" width="68" height="46" rx="6" fill="#b79bff"/></g>`;
+  let strip = '';
+  const tints = ['#8fb0ff', '#ffb35c', '#4fd6c8', '#b79bff'];
+  for (let i = 0; i < 12; i++) strip += `<rect x="${496 + i * 62}" y="318" width="54" height="36" rx="4" fill="#fbf8f2"/><rect x="${501 + i * 62}" y="323" width="${26 + (i % 3) * 6}" height="5" rx="2.5" fill="#1b2036"/><rect x="${501 + i * 62}" y="333" width="44" height="16" rx="2" fill="${tints[i % 4]}"/>`;
+  return `<clipPath id="page"><path d="M500 92H768V262a12 12 0 0 1-12 12H512a12 12 0 0 1-12-12Z"/></clipPath><clipPath id="reel"><rect x="488" y="304" width="292" height="64" rx="10"/></clipPath>
+<rect x="500" y="62" width="268" height="212" rx="12" fill="#262b40"/><circle cx="517" cy="77" r="4.5" fill="#ff5a4d"/><circle cx="532" cy="77" r="4.5" fill="#ffc24d"/><circle cx="547" cy="77" r="4.5" fill="#58cc74"/>
+<g clip-path="url(#page)"><rect x="500" y="92" width="268" height="182" fill="#fbf8f2"/><g><animateTransform attributeName="transform" type="translate" values="0 92;0 -248" dur="8s" repeatCount="indefinite"/>${page(0)}${page(340)}</g></g>
+<rect x="488" y="304" width="292" height="64" rx="10" fill="#262b40"/><g clip-path="url(#reel)"><g><animateTransform attributeName="transform" type="translate" values="0 0;-248 0" dur="8s" repeatCount="indefinite"/>${strip}</g></g>
+<rect x="632" y="296" width="4" height="80" rx="2" fill="#ff5a4d"/>`;
 }
 
 function workCard(w) {
@@ -216,7 +217,7 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g
 const ISLAND_ALT =
   'A small floating island that lives through a whole day, from golden hour to night to morning. ' +
   'Each landmark is a side project: a radar station for travel-radar, a lighthouse for pocket4-luts, ' +
-  'an open-air cinema for claude-film-skills, two people talking on a bench for duet, a giant phone for nokify and a newsstand with a radio mast for folio. The GRAPHIQ Studio building stands in the middle.';
+  'an open-air cinema for claude-film-skills, two people talking on a bench for duet, a tall screen filming a website for video-pipeline and a newsstand with a radio mast for folio. The GRAPHIQ Studio building stands in the middle.';
 
 // <picture> keeps GitHub from wrapping the image in a link to the raw file.
 function heroBlock() {
