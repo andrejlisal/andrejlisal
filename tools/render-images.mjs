@@ -1,5 +1,5 @@
 // Renders the README's bitmaps from HTML with a headless Chromium, then packs them as WebP with ffmpeg:
-//   tools/banner.html           -> assets/banner.webp
+//   tools/banner.html           -> assets/cover-automation.webp
 //   assets/src/site-<name>.webp  -> assets/product-<name>.webp (cropped, rounded corners)
 //   assets/src/orgs/<name>.png   -> assets/orgs/<name>.webp (the project's GitHub logo as a rounded tile)
 // Run: PLAYWRIGHT=<module path> BROWSER=<chromium exe> node tools/render-images.mjs
@@ -28,7 +28,7 @@ const shot = async (name, w, h, open, q) => {
   pack(png, name, q);
 };
 const tmp = path.join(here, '_card.html');
-await shot('banner', 2400, 800, (p) => p.goto(url(here, 'banner.html')), 90);
+await shot('cover-automation', 2400, 800, (p) => p.goto(url(here, 'banner.html')), 90);
 for (const n of ['fregio', 'clausign', 'paperwire']) {
   fs.writeFileSync(tmp, `<style>*{margin:0}body{background:transparent}div{width:960px;height:600px;border-radius:26px;overflow:hidden;position:relative}img{width:100%;display:block}div:after{content:"";position:absolute;inset:0;border-radius:26px;box-shadow:inset 0 0 0 2px #8a90a840}</style><div><img src="${url(assets, 'src', `site-${n}.webp`)}"></div>`);
   await shot(`product-${n}`, 960, 600, (p) => p.goto(url(tmp)), 84);

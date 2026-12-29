@@ -1,4 +1,4 @@
-<img alt="Andrej Lisal, AI automation engineer and founder of GRAPHIQ Studio. AI automation you can leave running. On the right, one real bug hunt: 736 projects measured, one picked, then code read, bug found, failing test, fix, 29,808 inputs checked, human approval." src="assets/banner.webp" width="100%">
+<img alt="Andrej Lisal, AI automation engineer and founder of GRAPHIQ Studio. AI automation you can leave running. On the right, one real bug hunt: 736 projects measured, one picked, then code read, bug found, failing test, fix, 29,808 inputs checked, human approval." src="assets/cover-automation.webp" width="100%">
 
 <!-- LINKS:START -->
 <p align="center">
