@@ -14,7 +14,7 @@ import { defs, r0, r1, rng } from './util.mjs';
 import { heroRow, stackBlock } from './badges.mjs';
 
 // The GitHub account the repository links point to.
-const HANDLE = 'Codebater';
+const HANDLE = 'andrejlisal';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DOCS = path.join(ROOT, 'docs');

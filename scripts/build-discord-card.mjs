@@ -9,7 +9,7 @@
  */
 import { writeFileSync } from 'node:fs';
 
-const LOGIN = process.env.CARD_LOGIN || 'Codebater';
+const LOGIN = process.env.CARD_LOGIN || 'andrejlisal';
 const TOKEN = process.env.GITHUB_TOKEN;
 if (!TOKEN) throw new Error('GITHUB_TOKEN is required');
 

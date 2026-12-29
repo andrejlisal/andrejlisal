@@ -32,7 +32,7 @@ Founder of [GRAPHIQ Studio](https://www.graphiq.art) and **AI product engineer**
   <tr>
     <td width="33%" valign="top"><a href="https://www.fregio.ai"><img src="assets/product-fregio.webp" alt="Fregio's home page: Turn a few lines of text into a game friends can play"></a><br><br><b><a href="https://www.fregio.ai">Fregio</a></b> · live<br>Describe a website, app or SaaS. AI agents build it, connect the data and put it online.<br><br><i>Role: product idea, UI and UX</i></td>
     <td width="33%" valign="top"><a href="https://www.clausign.com"><img src="assets/product-clausign.webp" alt="Clausign's home page: Sign NDAs and get PDFs in 30 seconds"></a><br><br><b><a href="https://www.clausign.com">Clausign</a></b> · live<br>E-signatures, NDAs and deal rooms for contractors and small businesses, with an audit trail.<br><br><i>Role: product idea, UI and UX</i></td>
-    <td width="33%" valign="top"><a href="https://paperwire.app"><img src="assets/product-paperwire.webp" alt="Paperwire's home page: Your feeds, set like a book and read to you"></a><br><br><b><a href="https://paperwire.app">Paperwire</a></b> · iPhone beta<br>An RSS reader that reads every article aloud, offline, and highlights each word as it is spoken.<br><br><i>Role: idea, design and build</i> · <a href="https://github.com/Codebater/folio">code</a></td>
+    <td width="33%" valign="top"><a href="https://paperwire.app"><img src="assets/product-paperwire.webp" alt="Paperwire's home page: Your feeds, set like a book and read to you"></a><br><br><b><a href="https://paperwire.app">Paperwire</a></b> · iPhone beta<br>An RSS reader that reads every article aloud, offline, and highlights each word as it is spoken.<br><br><i>Role: idea, design and build</i> · <a href="https://github.com/andrejlisal/folio">code</a></td>
   </tr>
 </table>
 
@@ -71,16 +71,16 @@ Built after hours, with the code public. Each one has its own landmark on the is
 <!-- WORK:START -->
 <div align="center">
 <p>
-<a href="https://github.com/Codebater/duet"><img src="docs/work/duet.svg" width="400" alt="duet: A full-duplex voice agent built from small models on one laptop: its own echo canceller, replies in about 300 ms, barge-in."></a>
-<a href="https://github.com/Codebater/folio"><img src="docs/work/folio.svg" width="400" alt="folio: Paperwire, an iPhone RSS reader. Syncs with your own FreshRSS and reads every article aloud offline, highlighting each word."></a>
+<a href="https://github.com/andrejlisal/duet"><img src="docs/work/duet.svg" width="400" alt="duet: A full-duplex voice agent built from small models on one laptop: its own echo canceller, replies in about 300 ms, barge-in."></a>
+<a href="https://github.com/andrejlisal/folio"><img src="docs/work/folio.svg" width="400" alt="folio: Paperwire, an iPhone RSS reader. Syncs with your own FreshRSS and reads every article aloud offline, highlighting each word."></a>
 </p>
 <p>
-<a href="https://github.com/Codebater/pocket4-luts"><img src="docs/work/pocket4-luts.svg" width="400" alt="pocket4-luts: Twelve free D-Log 2 LUTs for the DJI Osmo Pocket 4P, built from measurements of its own colour science."></a>
-<a href="https://github.com/Codebater/claude-film-skills"><img src="docs/work/claude-film-skills.svg" width="400" alt="claude-film-skills: Three Agent Skills for Claude Code: idea to film, Seedance prompt craft and motion-UI video."></a>
+<a href="https://github.com/andrejlisal/pocket4-luts"><img src="docs/work/pocket4-luts.svg" width="400" alt="pocket4-luts: Twelve free D-Log 2 LUTs for the DJI Osmo Pocket 4P, built from measurements of its own colour science."></a>
+<a href="https://github.com/andrejlisal/claude-film-skills"><img src="docs/work/claude-film-skills.svg" width="400" alt="claude-film-skills: Three Agent Skills for Claude Code: idea to film, Seedance prompt craft and motion-UI video."></a>
 </p>
 <p>
-<a href="https://github.com/Codebater/travel-radar"><img src="docs/work/travel-radar.svg" width="400" alt="travel-radar: A standing radar for award travel. Flights, hotel awards and packages, watched around the clock."></a>
-<a href="https://github.com/Codebater/nokify"><img src="docs/work/nokify.svg" width="400" alt="nokify: Any song to a Nokia ringtone, transcribed in the browser with YIN pitch detection."></a>
+<a href="https://github.com/andrejlisal/travel-radar"><img src="docs/work/travel-radar.svg" width="400" alt="travel-radar: A standing radar for award travel. Flights, hotel awards and packages, watched around the clock."></a>
+<a href="https://github.com/andrejlisal/nokify"><img src="docs/work/nokify.svg" width="400" alt="nokify: Any song to a Nokia ringtone, transcribed in the browser with YIN pitch detection."></a>
 </p>
 </div>
 <!-- WORK:END -->
