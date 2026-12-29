@@ -1,0 +1,44 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face{font-family:Geist;font-weight:500;src:url(fonts/Geist-Medium.ttf)}
+@font-face{font-family:Geist;font-weight:600;src:url(fonts/Geist-SemiBold.ttf)}
+@font-face{font-family:Serif;font-style:italic;src:url(fonts/InstrumentSerif-Italic.woff)}
+*{box-sizing:border-box;margin:0}
+body{width:2400px;height:800px;background:transparent;font-family:Geist;color:#0f1226}
+.b{position:relative;width:2400px;height:800px;border-radius:44px;overflow:hidden;background:#f2f1ed}
+canvas{position:absolute;inset:0}
+.t{position:absolute;left:110px;top:104px;width:1240px}
+.k{display:flex;align-items:center;gap:26px;font-weight:600;font-size:38px;letter-spacing:-.01em}
+.k i{width:2px;height:34px;background:#0f122640}
+h1{font-weight:600;font-size:136px;line-height:1.0;letter-spacing:-.05em;margin:44px 0 0}
+h1 em{font-family:Serif;font-weight:400;font-style:italic;color:#1f3fdc;letter-spacing:-.03em;font-size:1.13em;line-height:.88}
+.f{display:flex;gap:54px;margin-top:72px}
+.f div{border-left:5px solid #1f3fdc;padding:2px 0 4px 22px}
+.f b{display:block;font-weight:600;font-size:36px;letter-spacing:-.02em}
+.f span{display:block;font-weight:500;font-size:28px;line-height:1.32;color:#4a4e66;margin-top:8px;letter-spacing:-.01em;white-space:nowrap}
+.w{position:absolute;border-radius:20px;overflow:hidden;box-shadow:0 2px 0 #ffffff55 inset,0 40px 80px -20px #0a1550a0,0 10px 30px #0a155040;border:1.5px solid #ffffff30}
+.w img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.cl{left:1540px;top:36px;width:790px;height:494px;transform:rotate(4deg)}
+.fr{left:1420px;top:318px;width:790px;height:494px;transform:rotate(-3deg)}
+.ph{position:absolute;left:2050px;top:322px;width:290px;height:502px;border-radius:46px;background:#0b0b0d;padding:9px;transform:rotate(5deg);box-shadow:0 40px 80px -20px #0a1550c0,0 10px 30px #0a155055}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:38px;display:block}
+</style>
+<div class="b"><canvas width="2400" height="800"></canvas>
+<div class="w cl"><img src="../assets/src/site-clausign.webp"></div>
+<div class="w fr"><img src="../assets/src/site-fregio.webp"></div>
+<div class="ph"><img src="../assets/src/paperwire-app.webp"></div>
+<div class="t">
+<div class="k">Andrej Lisal<i></i>AI product engineer<i></i>Founder, GRAPHIQ Studio</div>
+<h1>AI products, from<br>first idea to <em>live.</em></h1>
+<div class="f">
+<div><b>Products</b><span>Fregio, Clausign<br>and Paperwire</span></div>
+<div><b>Voice AI</b><span>Replies in about 300 ms,<br>all on one laptop</span></div>
+<div><b>Research</b><span>Byte-level language<br>models, on arXiv</span></div>
+</div></div></div>
+<script>
+const c=document.querySelector('canvas').getContext('2d');c.fillStyle='#1f3fdc';
+const cx=1870,cy=400,s=23;
+for(let j=0;j*s*.5<830;j++)for(let i=0;i*s<2430;i++){const x=i*s+(j%2?s/2:0),y=j*s*.5;const dx=(x-cx)/1.0,dy=(y-cy)/.86,d=Math.hypot(dx,dy);
+ let r=(d-190)/300; r=Math.max(0,Math.min(1,r))*9.4;
+ const fade=Math.max(0,Math.min(1,(x-1330)/330)); r*=fade*fade*(3-2*fade); if(r>.5){c.beginPath();c.arc(x,y,r,0,7);c.fill()}}
+</script>

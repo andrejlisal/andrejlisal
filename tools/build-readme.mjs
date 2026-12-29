@@ -11,25 +11,14 @@ import { fileURLToPath } from 'node:url';
 import { islandSVG } from './island.mjs';
 import { measure, typesetter } from './type.mjs';
 import { defs, r0, r1, rng } from './util.mjs';
+import { heroRow, stackBlock } from './badges.mjs';
+
+// The GitHub account the repository links point to.
+const HANDLE = 'Codebater';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DOCS = path.join(ROOT, 'docs');
 const README = path.join(ROOT, 'README.md');
-
-// ---------------------------------------------------------------- headings
-
-function heading(title, kicker) {
-  const T = typesetter();
-  const D = defs('h');
-  const line = D.url('hair', `<linearGradient id="ID" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9c4a6" stop-opacity="0"/><stop offset="1" stop-color="#d9c4a6" stop-opacity=".45"/></linearGradient>`);
-  const tw = measure('italic', title, 76);
-  const txt = T.text('italic', title, { x: 840, y: 110, size: 76, anchor: 'middle', fill: '#f1e6d6' }) + T.text('mono', kicker, { x: 840, y: 150, size: 17, tracking: 0.32, anchor: 'middle', fill: '#9a8b7c' });
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 180" width="840" height="90" role="img" aria-label="${title}">
-<defs>${D.markup()}${T.defs()}</defs>
-<rect x="${r0(840 - tw / 2 - 420)}" y="84" width="380" height="2" fill="${line}"/>
-<rect x="${r0(840 + tw / 2 + 40)}" y="84" width="380" height="2" fill="${line}" transform="rotate(180 ${r0(840 + tw / 2 + 230)} 85)"/>
-${txt}</svg>\n`;
-}
 
 // ---------------------------------------------------------------- selected work
 
@@ -235,20 +224,19 @@ function heroBlock() {
     '<!-- HERO:START -->',
     '<div align="center">',
     `<picture><img src="docs/island.svg" width="840" alt="${esc(ISLAND_ALT)}"></picture>`,
-    '<p><sub>One SVG, drawn and animated in code. A whole day passes on the island every 36 seconds.</sub></p>',
+    '<p><i>One SVG, drawn and animated in code. A day on the island lasts 36 seconds.</i></p>',
     '</div>',
     '<!-- HERO:END -->',
   ].join('\n');
 }
 
 function workBlock() {
-  const cards = WORK.map((w) => `<a href="https://github.com/Codebater/${w.repo}"><img src="docs/work/${w.repo}.svg" width="400" alt="${esc(`${w.repo}: ${w.text}`)}"></a>`);
+  const cards = WORK.map((w) => `<a href="https://github.com/${HANDLE}/${w.repo}"><img src="docs/work/${w.repo}.svg" width="400" alt="${esc(`${w.repo}: ${w.text}`)}"></a>`);
   const rows = [];
   for (let i = 0; i < cards.length; i += 2) rows.push(`<p>\n${cards[i]}\n${cards[i + 1] || ''}\n</p>`);
   return [
     '<!-- WORK:START -->',
     '<div align="center">',
-    `<picture><img src="docs/work/heading.svg" width="840" alt="Side projects"></picture>`,
     ...rows,
     '</div>',
     '<!-- WORK:END -->',
@@ -265,7 +253,7 @@ function replaceBlock(md, name, block) {
 
 // ---------------------------------------------------------------- write
 
-const files = { 'island.svg': islandSVG(), 'work/heading.svg': heading('Side projects', 'OPEN SOURCE, BUILT AFTER HOURS') };
+const files = { 'island.svg': islandSVG() };
 for (const w of WORK) files[`work/${w.repo}.svg`] = workCard(w);
 
 for (const [name, svg] of Object.entries(files)) {
@@ -275,6 +263,9 @@ for (const [name, svg] of Object.entries(files)) {
 let md = fs.readFileSync(README, 'utf8');
 md = replaceBlock(md, 'HERO', heroBlock());
 md = replaceBlock(md, 'WORK', workBlock());
+md = replaceBlock(md, 'LINKS', `<!-- LINKS:START -->\n<p align="center">\n${heroRow()}\n</p>\n<!-- LINKS:END -->`);
+md = replaceBlock(md, 'STACK', `<!-- STACK:START -->\n${stackBlock()}\n<!-- STACK:END -->`);
+md = md.replace(/(https:\/\/github\.com\/)[\w-]+(\/folio")/g, `$1${HANDLE}$2`);
 fs.writeFileSync(README, md);
 
 const kb = (n) => `${(n / 1024).toFixed(0)} KB`;
