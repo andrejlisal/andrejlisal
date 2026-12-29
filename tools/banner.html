@@ -18,24 +18,42 @@ h1 em{font-family:Serif;font-weight:400;font-style:italic;color:#1f3fdc;letter-s
 .f span{display:block;font-weight:500;font-size:28px;line-height:1.32;color:#4a4e66;margin-top:8px;letter-spacing:-.01em;white-space:nowrap}
 .w{position:absolute;border-radius:20px;overflow:hidden;box-shadow:0 2px 0 #ffffff55 inset,0 40px 80px -20px #0a1550a0,0 10px 30px #0a155040;border:1.5px solid #ffffff30}
 .w img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
-.cl{left:1540px;top:36px;width:790px;height:494px;transform:rotate(4deg)}
-.fr{left:1420px;top:318px;width:790px;height:494px;transform:rotate(-3deg)}
-.ph{position:absolute;left:2050px;top:322px;width:290px;height:502px;border-radius:46px;background:#0b0b0d;padding:9px;transform:rotate(5deg);box-shadow:0 40px 80px -20px #0a1550c0,0 10px 30px #0a155055}
-.ph img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:38px;display:block}
+.fr{left:1524px;top:22px;width:850px;height:531px;transform:rotate(4deg)}
+.run{position:absolute;left:1388px;top:262px;width:900px;height:496px;border-radius:26px;background:#fff;transform:rotate(-3deg);box-shadow:0 40px 80px -20px #0a1550b0,0 10px 30px #0a155045;border:1.5px solid #0f122618;padding:34px 40px}
+.run .h{display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:34px;letter-spacing:-.02em}
+.run .h span{font-size:24px;font-weight:500;color:#4a4e66;letter-spacing:-.01em}
+.run svg{position:absolute;left:0;top:0}
+.run ul{position:absolute;left:492px;top:112px;list-style:none;padding:0}
+.run li{display:flex;align-items:center;gap:16px;height:54px;font-weight:500;font-size:28px;letter-spacing:-.015em;white-space:nowrap}
+.run li b{flex:none;width:30px;height:30px;border-radius:50%;background:#1f3fdc;display:grid;place-items:center}
+.run li b svg{position:static}
+.run li.hit{font-weight:600}.run li.hit b{background:#ff5a1f}
+.run .c{position:absolute;left:40px;bottom:30px;font-weight:500;font-size:25px;color:#4a4e66;letter-spacing:-.01em}
+.run .c em{font-style:normal;font-weight:600;color:#0f1226}
 </style>
 <div class="b"><canvas width="2400" height="800"></canvas>
-<div class="w cl"><img src="../assets/src/site-clausign.webp"></div>
 <div class="w fr"><img src="../assets/src/site-fregio.webp"></div>
-<div class="ph"><img src="../assets/src/paperwire-app.webp"></div>
+<div class="run"><div class="h">patchscout<span>one bug hunt, start to finish</span></div>
+<svg id="hay" width="900" height="496"></svg>
+<ul></ul>
+<div class="c"><em>736</em> projects measured, <em style="color:#e2470f">1</em> picked</div></div>
 <div class="t">
-<div class="k">Andrej Lisal<i></i>AI product engineer<i></i>Founder, GRAPHIQ Studio</div>
-<h1>AI products, from<br>first idea to <em>live.</em></h1>
+<div class="k">Andrej Lisal<i></i>AI automation engineer<i></i>Founder, GRAPHIQ Studio</div>
+<h1>AI automation you<br>can leave <em>running.</em></h1>
 <div class="f">
-<div><b>Products</b><span>Fregio, Clausign<br>and Paperwire</span></div>
+<div><b>Agents</b><span>Find, fix and test bugs<br>in open source</span></div>
 <div><b>Voice AI</b><span>Replies in about 300 ms,<br>all on one laptop</span></div>
-<div><b>Research</b><span>Byte-level language<br>models, on arXiv</span></div>
+<div><b>ML research</b><span>Byte-level language<br>models, on arXiv</span></div>
 </div></div></div>
 <script>
+// The haystack: one dot per project the radar measured (736), one of them lit.
+{const n=736,cols=32,sp=13,x0=46,y0=122,hit=9*cols+21;let o='';
+ for(let i=0;i<n;i++){if(i===hit)continue;o+=`<circle cx="${x0+(i%cols)*sp}" cy="${y0+(i/cols|0)*sp}" r="3.7" fill="#0f1226" opacity="${(.13+((i*7919)%17)/17*.17).toFixed(2)}"/>`}
+ const hx=x0+(hit%cols)*sp,hy=y0+(hit/cols|0)*sp;
+ o+=`<path d="M${hx} ${hy}L${hx+40} ${193}H484" fill="none" stroke="#ff5a1f" stroke-width="3" stroke-linejoin="round"/><circle cx="${hx}" cy="${hy}" r="17" fill="#fff"/><circle cx="${hx}" cy="${hy}" r="15" fill="none" stroke="#ff5a1f" stroke-width="3"/><circle cx="${hx}" cy="${hy}" r="7.5" fill="#ff5a1f"/>`;
+ document.getElementById('hay').innerHTML=o;
+ const steps=['Reads the code','Finds an unreported bug','Writes a failing test','Fixes it in a sandbox','Checks 29,808 inputs','Waits for a human yes'];
+ document.querySelector('.run ul').innerHTML=steps.map((t,i)=>`<li${i===1?' class="hit"':''}><b><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3.5 9.5l3.6 3.6L14.5 5.4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></b>${t}</li>`).join('')}
 const c=document.querySelector('canvas').getContext('2d');c.fillStyle='#1f3fdc';
 const cx=1870,cy=400,s=23;
 for(let j=0;j*s*.5<830;j++)for(let i=0;i*s<2430;i++){const x=i*s+(j%2?s/2:0),y=j*s*.5;const dx=(x-cx)/1.0,dy=(y-cy)/.86,d=Math.hypot(dx,dy);

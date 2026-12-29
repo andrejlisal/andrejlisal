@@ -1,4 +1,4 @@
-<img alt="Andrej Lisal, AI product engineer and founder of GRAPHIQ Studio. AI products, from first idea to live." src="assets/banner.webp" width="100%">
+<img alt="Andrej Lisal, AI automation engineer and founder of GRAPHIQ Studio. AI automation you can leave running. On the right, one real bug hunt: 736 projects measured, one picked, then code read, bug found, failing test, fix, 29,808 inputs checked, human approval." src="assets/banner.webp" width="100%">
 
 <!-- LINKS:START -->
 <p align="center">
@@ -12,17 +12,46 @@
 
 <br>
 
-Most AI ideas stop at the demo. **These ones shipped.**
+Most AI stops at the demo. **These systems keep working after it.**
 
-Founder of [GRAPHIQ Studio](https://www.graphiq.art) and **AI product engineer**. Two live SaaS products, an iPhone app in beta, a voice agent that replies in about 300 ms on a single laptop, and a first paper on arXiv. The work runs from product idea, UI and UX down to speech, echo cancellation and low-level inference.
+**AI automation engineer** and founder of [GRAPHIQ Studio](https://www.graphiq.art). Agents and automations that hunt bugs, pick up jobs from a queue and keep servers up to date, each with checks and limits built in. Next to them: two live SaaS products, a voice agent that replies in about 300 ms on a single laptop, and a first paper on arXiv.
 
 ## 💼 What gets built
 
 <table>
   <tr>
-    <td width="33%" valign="top"><b>AI products</b><br><br>From the first sketch to a service people sign up for: product idea, UI and UX, launch, and the agents doing the work behind it.</td>
-    <td width="33%" valign="top"><b>Voice AI and inference</b><br><br>Real-time voice that listens while it speaks. Small models, ONNX Runtime and Rust, tuned until the reply feels instant.</td>
-    <td width="33%" valign="top"><b>Design, motion and film</b><br><br>Brand systems, Rive and WebGL interfaces, and films rendered frame by frame from code.</td>
+    <td width="33%" valign="top"><b>AI automation and agents</b><br><br>Work that starts on its own, runs through several systems and checks its own result: queues, sandboxes, retries, rollbacks and approval steps.</td>
+    <td width="33%" valign="top"><b>ML research and voice AI</b><br><br>Language models trained from scratch, and real-time voice that listens while it speaks. ONNX Runtime and Rust, tuned until the reply feels instant.</td>
+    <td width="33%" valign="top"><b>AI products</b><br><br>From the first sketch to a service people sign up for: product idea, UI and UX, launch, and the brand and film around it.</td>
+  </tr>
+</table>
+
+## ⚙️ Automation that runs on its own
+
+<table>
+  <tr>
+    <td width="76" align="center"><picture><img src="assets/badges/tile-bug.svg" width="48" height="48" alt=""></picture></td>
+    <td><b>patchscout</b> · bug hunter<br>Measures which open-source projects welcome outside fixes, finds a bug, proves it with a failing test and fixes it. Separate code then re-checks everything.<br><i>Kept safe by an offline sandbox, and a human who reads and sends every fix.</i></td>
+  </tr>
+  <tr>
+    <td width="76" align="center"><picture><img src="assets/badges/tile-agent.svg" width="48" height="48" alt=""></picture></td>
+    <td><b>Agent PC</b> · from brief to draft<br>A client brief lands in a queue. A worker wakes a dedicated computer, an AI agent researches and writes the first draft, and an email says it is ready.<br><i>Kept safe by a short list of allowed tools, and no draft leaves without approval.</i></td>
+  </tr>
+  <tr>
+    <td width="76" align="center"><picture><img src="assets/badges/tile-update.svg" width="48" height="48" alt=""></picture></td>
+    <td><b>Self-updating server</b> · operations<br>Every week the home server backs up, updates its services one by one, tests each of them and reports by email.<br><i>Kept safe by health checks, and automatic rollback with the database restored.</i></td>
+  </tr>
+  <tr>
+    <td width="76" align="center"><picture><img src="assets/badges/tile-sync.svg" width="48" height="48" alt=""></picture></td>
+    <td><b>Code sync</b> · private Git<br>One command starts, saves, parks or reopens a project. A nightly run sends code to a private Forgejo server and everything else to network storage.<br><i>Kept safe by a separate branch for unfinished work, plus daily snapshots.</i></td>
+  </tr>
+  <tr>
+    <td width="76" align="center"><picture><img src="assets/badges/tile-api.svg" width="48" height="48" alt=""></picture></td>
+    <td><b>API automations</b> · data and media<br><a href="https://github.com/andrejlisal/travel-radar">Flights and hotel awards</a> compared across several services, <a href="https://github.com/andrejlisal/video-pipeline">websites turned into promo videos</a>, and a morning message built from calendar, documents and server health.<br><i>Kept safe by caching, request budgets and fallbacks.</i></td>
+  </tr>
+  <tr>
+    <td width="76" align="center"><picture><img src="assets/badges/tile-voice.svg" width="48" height="48" alt=""></picture></td>
+    <td><b><a href="https://github.com/andrejlisal/duet">duet</a></b> · voice agent<br>Speech in, speech out, with small models on one laptop. It cancels its own echo, answers in about 300 ms and stops talking when you start.</td>
   </tr>
 </table>
 
@@ -47,15 +76,30 @@ A. Maliyawala, A. Lisal · [arXiv:2611.31790](https://arxiv.org/abs/2611.31790) 
 
 ## 🤝 Open-source contributions
 
-**Merged**
+Prepared with patchscout, then read, tested and sent by hand.
 
-- **Storybook** · [Follow `.js` imports to their TypeScript sources, so Storybook finds every story a change affects](https://github.com/storybookjs/storybook/pull/38061)
-
-**In review**
-
-- **Eclipse Theia** · [Start AI file edits from the file's current content instead of an outdated copy](https://github.com/eclipse-theia/theia/pull/18505)
-- **Bloomberg ts-blank-space** · [Report an error where a type cast before `**` would silently become invalid JavaScript](https://github.com/bloomberg/ts-blank-space/pull/95)
-- **Netflix sureal** · [Stop a dataset helper from changing the caller's own data](https://github.com/Netflix/sureal/pull/76)
+<table>
+  <tr>
+    <td width="76" align="center"><a href="https://github.com/storybookjs/storybook/pull/38061"><img src="assets/orgs/storybook.webp" width="48" height="48" alt="Storybook logo"></a></td>
+    <td><b>Storybook</b> · the workshop for building UI components &nbsp;<img src="assets/badges/state-merged.svg" height="18" align="top" alt="Merged"><br><a href="https://github.com/storybookjs/storybook/pull/38061">Follow <code>.js</code> imports to their TypeScript sources, so Storybook finds every story a change affects</a></td>
+  </tr>
+  <tr>
+    <td width="76" align="center"><a href="https://github.com/Netflix/sureal/pull/76"><img src="assets/orgs/netflix.webp" width="48" height="48" alt="Netflix logo"></a></td>
+    <td><b>Netflix</b> · sureal, video quality scoring &nbsp;<img src="assets/badges/state-in-review.svg" height="18" align="top" alt="In review"><br><a href="https://github.com/Netflix/sureal/pull/76">Stop a dataset helper from changing the caller's own data</a></td>
+  </tr>
+  <tr>
+    <td width="76" align="center"><a href="https://github.com/bloomberg/ts-blank-space/pull/95"><img src="assets/orgs/bloomberg.webp" width="48" height="48" alt="Bloomberg logo"></a></td>
+    <td><b>Bloomberg</b> · ts-blank-space, a fast TypeScript stripper &nbsp;<img src="assets/badges/state-in-review.svg" height="18" align="top" alt="In review"><br><a href="https://github.com/bloomberg/ts-blank-space/pull/95">Report an error where a type cast before <code>**</code> would silently become invalid JavaScript</a></td>
+  </tr>
+  <tr>
+    <td width="76" align="center"><a href="https://github.com/eclipse-theia/theia/pull/18505"><img src="assets/orgs/theia.webp" width="48" height="48" alt="Eclipse Theia logo"></a></td>
+    <td><b>Eclipse Theia</b> · the platform for building AI coding tools &nbsp;<img src="assets/badges/state-in-review.svg" height="18" align="top" alt="In review"><br><a href="https://github.com/eclipse-theia/theia/pull/18505">Start AI file edits from the file's current content instead of an outdated copy</a></td>
+  </tr>
+  <tr>
+    <td width="76" align="center"><a href="https://github.com/molstar/molstar/pull/2146"><img src="assets/orgs/molstar.webp" width="48" height="48" alt="Mol* logo"></a></td>
+    <td><b>Mol*</b> · 3D viewer for molecules &nbsp;<img src="assets/badges/state-in-review.svg" height="18" align="top" alt="In review"><br><a href="https://github.com/molstar/molstar/pull/2146">Keep the data sets in a cube file apart, so each molecular orbital shows its own values</a></td>
+  </tr>
+</table>
 
 ## 🛠️ Side projects
 
@@ -100,6 +144,14 @@ More films, ads and client sites: **[graphiq.art/showcase](https://www.graphiq.a
 ## 🧰 Stack
 
 <!-- STACK:START -->
+**Agents and automation**<br>
+<p>
+  <img src="assets/badges/claude-code.svg" alt="Claude Code">
+  <img src="assets/badges/mcp.svg" alt="MCP">
+  <img src="assets/badges/docker.svg" alt="Docker">
+  <img src="assets/badges/playwright.svg" alt="Playwright">
+</p>
+
 **Models and inference**<br>
 <p>
   <img src="assets/badges/python.svg" alt="Python">
@@ -109,7 +161,6 @@ More films, ads and client sites: **[graphiq.art/showcase](https://www.graphiq.a
   <img src="assets/badges/cuda.svg" alt="CUDA">
   <img src="assets/badges/hugging-face.svg" alt="Hugging Face">
   <img src="assets/badges/ollama.svg" alt="Ollama">
-  <img src="assets/badges/claude.svg" alt="Claude">
 </p>
 
 **Product and web**<br>
@@ -138,5 +189,5 @@ More films, ads and client sites: **[graphiq.art/showcase](https://www.graphiq.a
 
 ---
 
-<p align="center">Have a product idea, or a voice agent that needs to be faster?<br>
+<p align="center">Have work that should run on its own, or a voice agent that needs to be faster?<br>
 Reach out on <a href="https://www.linkedin.com/in/ndrj">LinkedIn</a> or through <a href="https://www.graphiq.art">graphiq.art</a>.</p>
