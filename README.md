@@ -100,10 +100,6 @@ Prepared with patchscout, then read, tested and sent by hand.
     <td><b>Netflix</b> · sureal, video quality scoring &nbsp;<img src="assets/badges/state-in-review.svg" height="18" align="top" alt="In review"><br><a href="https://github.com/Netflix/sureal/pull/76">Stop a dataset helper from changing the caller's own data</a></td>
   </tr>
   <tr>
-    <td width="76" align="center"><a href="https://github.com/bloomberg/ts-blank-space/pull/95"><img src="assets/orgs/bloomberg.webp" width="48" height="48" alt="Bloomberg logo"></a></td>
-    <td><b>Bloomberg</b> · ts-blank-space, a fast TypeScript stripper &nbsp;<img src="assets/badges/state-in-review.svg" height="18" align="top" alt="In review"><br><a href="https://github.com/bloomberg/ts-blank-space/pull/95">Report an error where a type cast before <code>**</code> would silently become invalid JavaScript</a></td>
-  </tr>
-  <tr>
     <td width="76" align="center"><a href="https://github.com/eclipse-theia/theia/pull/18505"><img src="assets/orgs/theia.webp" width="48" height="48" alt="Eclipse Theia logo"></a></td>
     <td><b>Eclipse Theia</b> · the platform for building AI coding tools &nbsp;<img src="assets/badges/state-in-review.svg" height="18" align="top" alt="In review"><br><a href="https://github.com/eclipse-theia/theia/pull/18505">Start AI file edits from the file's current content instead of an outdated copy</a></td>
   </tr>
