@@ -96,6 +96,10 @@ Prepared with patchscout, then read, tested and sent by hand.
     <td><b>Colour Science</b> · the colour maths library for Python &nbsp;<img src="assets/badges/state-merged.svg" height="18" align="top" alt="Merged"><br><a href="https://github.com/colour-science/colour/pull/1444">Save a colour table's full input scale when exporting to Cinespace, instead of only its first two values</a></td>
   </tr>
   <tr>
+    <td width="76" align="center"><a href="https://github.com/chardet/chardet/pull/547"><img src="assets/orgs/chardet.webp" width="48" height="48" alt="Letters from two alphabets"></a></td>
+    <td><b>chardet</b> · text encoding detection for Python &nbsp;<img src="assets/badges/state-merged.svg" height="18" align="top" alt="Merged"><br><a href="https://github.com/chardet/chardet/pull/547">Look past a long plain-ASCII start, as in an SQL dump, to the text that shows a file's real encoding</a></td>
+  </tr>
+  <tr>
     <td width="76" align="center"><a href="https://github.com/Netflix/sureal/pull/76"><img src="assets/orgs/netflix.webp" width="48" height="48" alt="Netflix logo"></a></td>
     <td><b>Netflix</b> · sureal, video quality scoring &nbsp;<img src="assets/badges/state-in-review.svg" height="18" align="top" alt="In review"><br><a href="https://github.com/Netflix/sureal/pull/76">Stop a dataset helper from changing the caller's own data</a></td>
   </tr>
