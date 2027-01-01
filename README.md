@@ -104,16 +104,16 @@ Prepared with patchscout, then read, tested and sent by hand.
     <td><b>libarchive</b> · the archive library behind <code>tar</code> on macOS and FreeBSD &nbsp;<img src="assets/badges/state-merged.svg" height="18" align="top" alt="Merged"><br><a href="https://github.com/libarchive/libarchive/pull/4106">Restore extended file attributes from a tar archive under their real names, not under their encoded ones</a></td>
   </tr>
   <tr>
+    <td width="76" align="center"><a href="https://github.com/molstar/molstar/pull/2146"><img src="assets/orgs/molstar.webp" width="48" height="48" alt="Mol* logo"></a></td>
+    <td><b>Mol*</b> · 3D viewer for molecules &nbsp;<img src="assets/badges/state-merged.svg" height="18" align="top" alt="Merged"><br><a href="https://github.com/molstar/molstar/pull/2146">Keep the data sets in a cube file apart, so each molecular orbital shows its own values</a></td>
+  </tr>
+  <tr>
     <td width="76" align="center"><a href="https://github.com/Netflix/sureal/pull/76"><img src="assets/orgs/netflix.webp" width="48" height="48" alt="Netflix logo"></a></td>
     <td><b>Netflix</b> · sureal, video quality scoring &nbsp;<img src="assets/badges/state-in-review.svg" height="18" align="top" alt="In review"><br><a href="https://github.com/Netflix/sureal/pull/76">Stop a dataset helper from changing the caller's own data</a></td>
   </tr>
   <tr>
     <td width="76" align="center"><a href="https://github.com/eclipse-theia/theia/pull/18505"><img src="assets/orgs/theia.webp" width="48" height="48" alt="Eclipse Theia logo"></a></td>
     <td><b>Eclipse Theia</b> · the platform for building AI coding tools &nbsp;<img src="assets/badges/state-in-review.svg" height="18" align="top" alt="In review"><br><a href="https://github.com/eclipse-theia/theia/pull/18505">Start AI file edits from the file's current content instead of an outdated copy</a></td>
-  </tr>
-  <tr>
-    <td width="76" align="center"><a href="https://github.com/molstar/molstar/pull/2146"><img src="assets/orgs/molstar.webp" width="48" height="48" alt="Mol* logo"></a></td>
-    <td><b>Mol*</b> · 3D viewer for molecules &nbsp;<img src="assets/badges/state-in-review.svg" height="18" align="top" alt="In review"><br><a href="https://github.com/molstar/molstar/pull/2146">Keep the data sets in a cube file apart, so each molecular orbital shows its own values</a></td>
   </tr>
 </table>
 
