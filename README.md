@@ -101,7 +101,7 @@ Prepared with patchscout, then read, tested and sent by hand.
   </tr>
   <tr>
     <td width="76" align="center"><a href="https://github.com/libarchive/libarchive/pull/4106"><img src="assets/orgs/libarchive.webp" width="48" height="48" alt="A storage box"></a></td>
-    <td><b>libarchive</b> · the archive library behind <code>tar</code> on macOS and FreeBSD &nbsp;<img src="assets/badges/state-merged.svg" height="18" align="top" alt="Merged"><br><a href="https://github.com/libarchive/libarchive/pull/4106">Restore extended file attributes from a tar archive under their real names, not under their encoded ones</a></td>
+    <td><b>libarchive</b> · the archive library behind <code>tar</code> on macOS and FreeBSD &nbsp;<img src="assets/badges/state-merged.svg" height="18" align="top" alt="Merged"><br><a href="https://github.com/libarchive/libarchive/pull/4106">Restore extended file attributes from a tar archive under their real names, not under their encoded ones</a><br><a href="https://github.com/libarchive/libarchive/pull/4115">Write those names the way GNU tar reads them, so names with spaces or accents survive there too</a></td>
   </tr>
   <tr>
     <td width="76" align="center"><a href="https://github.com/molstar/molstar/pull/2146"><img src="assets/orgs/molstar.webp" width="48" height="48" alt="Mol* logo"></a></td>
